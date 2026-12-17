@@ -1,14 +1,14 @@
 {
   "name": "product-dev-local",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Product Dev · 可恢复的规格驱动研发工作流",
+  "description": "Product Dev · Skills First, CLI Optional",
   "bin": {
     "product-dev": "skills/product-dev/scripts/pd.mjs"
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "check": "node --check skills/product-dev/scripts/pd.mjs"
+    "check": "node --check skills/product-dev/scripts/pd.mjs && node --check skills/product-dev/scripts/evidence.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -20,6 +20,7 @@
     "PRODUCT_DEV_SPEC.md",
     "CHANGELOG.md",
     "REPORT.md",
-    "examples"
+    "examples",
+    "docs"
   ]
 }

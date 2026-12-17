@@ -1,0 +1,25 @@
+{
+ "version":"1.0.0",
+ "flows":{
+   "full":["prd","wire","visual","tech","test","review","check","qa","delivery","archive"],
+   "feature":["prd","tech","test","review","check","qa","delivery","archive"],
+   "design":["wire","visual","review","check","qa","delivery","archive"],
+   "style":["review","check","qa","delivery","archive"],
+   "bug":["test","review","check","qa","delivery","archive"],
+   "refactor":["tech","review","check","qa","delivery","archive"]
+ },
+ "human":["prd","wire","visual","delivery"],
+ "registry":{
+  "prd":["产品范围、业务规则、角色和可验收场景","product.md","业务范围或规则变化","验收编号及完整性审查"],
+  "wire":["低保真、操作路径与异常分支","design.md","导航或交互变化","能走通关键任务"],
+  "visual":["高保真、状态与设计变量","design.md","视觉基准变化","关键视图和组件覆盖"],
+  "tech":["架构、数据库、接口与测试策略","engineering.md","契约或系统约束变化","技术审查及契约一致"],
+  "test":["可执行验收与红绿证据","testing.md","规则、测试或行为变化","每项先红后绿"],
+  "review":["代码审查结论","testing.md","实现或测试变化","阻断项清零"],
+  "check":["真实执行退出码","testing.md","实现或测试变化","所有已登记检查通过"],
+  "qa":["验收追溯、视觉证据及剩余风险","testing.md","测试或审查变化","必要验证无缺失"],
+  "delivery":["交付摘要、预览、风险与恢复步骤","delivery.md","交付内容变化","用户明确验收"],
+  "archive":["版本化验收回执","delivery.md","交付确认","正式规格已同步"]
+ },
+ "preferences":{"spec":"openspec","review":"ponytail","design":"pencil","database":"DBX MCP","server":"Netcatty MCP","vue":"element-plus","react":"antd","agent":"https://agents-ui.github.io/agents-kit/components#loading-state","effects":"user-reference","browser":"playwright","test":"existing"}
+}

@@ -1,0 +1,61 @@
+name: Test and package
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        node: [20, 22, 24]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm run check && npm test
+      - run: npm pack --ignore-scripts
+      - name: Install this revision from GitHub and initialize an isolated project
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          set -eu
+          export HOME="$(mktemp -d "$RUNNER_TEMP/pd-home.XXXXXX")"
+          export HOME="$(cd "$HOME" && pwd -P)"
+          export CODEX_HOME="$HOME/.codex"
+          export npm_config_prefix="$HOME/cli"
+          export PATH="$npm_config_prefix/bin:$PATH"
+          npm install -g --no-audit --ignore-scripts "git+https://github.com/$GITHUB_REPOSITORY.git#$GITHUB_SHA"
+          mkdir "$HOME/project"
+          cd "$HOME/project"
+          product-dev init --setup
+          product-dev init
+          product-dev status
+          test -f .product/state.json
+          test -f "$HOME/.agents/skills/product-dev/SKILL.md"
+          product-dev uninstall
+      - uses: actions/upload-artifact@v4
+        if: matrix.os == 'ubuntu-latest' && matrix.node == 24
+        with:
+          name: product-dev
+          path: '*.tgz'
+          if-no-files-found: error
+  release:
+    needs: test
+    if: github.repository == 'perchecc/product-dev' && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release Product Dev v1.0.0'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: product-dev
+      - name: Publish v1.0.0 after all six checks pass
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh release create v1.0.0 product-dev-local-1.0.0.tgz --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Product Dev v1.0.0" --notes "Codex 规格驱动开发工具，支持 PRD、双阶段原型、红绿测试、审查和交付。需要 Node.js 20+。安装和使用方法见 README。"

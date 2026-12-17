@@ -1,4 +1,4 @@
 interface:
   display_name: "Product Dev"
   short_description: "从 PRD 和双阶段原型到红绿测试、代码审查与验收归档，支持项目续做"
-  default_prompt: "请用 $product-dev 接入当前工程，根据需求或已有进度继续研发。"
+  default_prompt: "请用 $product-dev 按当前需求和已有进度研发，只运行必要的流程。"

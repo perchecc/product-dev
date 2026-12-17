@@ -1,5 +1,5 @@
 {
- "version":"1.0.0",
+ "version":"1.1.0",
  "flows":{
    "full":["prd","wire","visual","tech","test","review","check","qa","delivery","archive"],
    "feature":["prd","tech","test","review","check","qa","delivery","archive"],
